@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-06-02
+
 ### Security
 - `IpApiProvider` switches to `https://` so on-path attackers can no longer
   rewrite country/city responses. Free-tier `ip-api.com` users will need to
@@ -47,6 +49,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now env-bindable.
 
 ### Changed
+- Migrations are no longer publishable; they load from the package via
+  `loadMigrationsFrom()` (Sanctum/Telescope style). Publishing them only
+  created redundant copies that the always-loaded package version shadows.
 - **BC for direct callers:** `Enricher::__construct` now requires a third
   `PrivacyFilter` argument. The package's own service container resolves
   this automatically; only code that instantiates `Enricher` directly

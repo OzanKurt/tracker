@@ -67,10 +67,9 @@ class TrackerServiceProvider extends ServiceProvider
                 __DIR__.'/../config/tracker.php' => config_path('tracker.php'),
             ], 'tracker-config');
 
-            $this->publishes([
-                __DIR__.'/../database/migrations' => database_path('migrations'),
-            ], 'tracker-migrations');
-
+            // Migrations are auto-loaded from the package via loadMigrationsFrom() below
+            // (Sanctum/Telescope style), so they are intentionally not publishable —
+            // publishing them only creates duplicate copies the package version shadows.
             $this->publishes([
                 __DIR__.'/../resources/views' => resource_path('views/vendor/tracker'),
             ], 'tracker-views');
